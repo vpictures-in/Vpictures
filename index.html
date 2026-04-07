@@ -135,16 +135,24 @@ body {
 .call-float { bottom: 90px; background:#007bff; }
 .insta-float { bottom: 160px; background:#E1306C; }
 
-/* POPUP */
+/* POPUP FIXED */
 .popup {
     display:none;
     position: fixed;
-    bottom: 20px;
+    bottom: 100px;
     left: 20px;
     background:#111;
     padding:15px;
     border-radius:10px;
     width:220px;
+    z-index: 1000;
+}
+
+.close-btn {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    cursor: pointer;
 }
 </style>
 </head>
@@ -217,6 +225,7 @@ body {
 
 <!-- POPUP -->
 <div id="popup" class="popup">
+<span class="close-btn" onclick="closePopup()">✖</span>
 <p>👋 Need wedding shoot details?</p>
 <a class="btn" href="https://wa.me/919916499321">Chat Now</a>
 </div>
@@ -232,8 +241,13 @@ function openImage(src){
  document.getElementById("imageViewer").style.display="flex";
  document.getElementById("fullImg").src=src;
 }
+
 function closeImage(){
  document.getElementById("imageViewer").style.display="none";
+}
+
+function closePopup(){
+ document.getElementById("popup").style.display="none";
 }
 </script>
 
